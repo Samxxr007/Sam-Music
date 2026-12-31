@@ -1,13 +1,36 @@
-# Tempo
+<p align="center"><img src="docs/tempo-mark.svg" width="96" height="96" alt="Tempo app icon"></p>
+<h1 align="center">Tempo</h1>
+<p align="center">Play the music on your phone. Discover more on Audius.</p>
+<p align="center"><a href="#download">Download</a> · <a href="#features">Features</a> · <a href="#build-from-source">Build from source</a> · <a href="#support">Support</a></p>
 
-Tempo is an Android music player with separate views for audio files you select and music you find on Audius.
+## Download
 
-- **On my phone** opens the Android file picker. Pick one or more audio files stored on your phone. Tempo remembers the selection. Use the menu next to a file to remove it from Tempo.
-- **Online** searches for publicly streamable Audius tracks. This catalog is different from YouTube Music. The YouTube Music button opens the query in an external app or browser.
-- Tap a track to play it and put the displayed tracks in the queue. Use the player or your Android media controls for playback while the screen is locked. If playback fails, retry the current track or skip to the next one.
+**[Download Tempo v1.0.0 for Android](https://github.com/Samxxr007/Sam-Music/releases/download/v1.0.0/Tempo-v1.0.0.apk)**
 
-## Build
+Tempo requires Android 8.0 or newer. Open the APK on your phone to install it. The first release is a debug-signed preview.
 
-Open this folder in Android Studio with Android SDK 35 and JDK 17 or newer. On macOS or Linux, run `./gradlew assembleDebug`. On Windows, run `gradlew.bat assembleDebug`. The APK is written to `app/build/outputs/apk/debug/`. Tempo supports Android 8.0 or newer.
+## Features
 
-Online search uses the [Audius API](https://docs.audius.co/api/) and local playback uses Android's document picker and Media3.
+| On my phone | Online | Player |
+| --- | --- | --- |
+| Add one or more audio files with Android’s file picker. | Find publicly streamable Audius tracks by song or artist. | Play and pause, seek, skip, or jump to a track in the queue. |
+| Play files stored on your phone without an internet connection. | Open the search in YouTube Music for tracks outside the Audius catalog. | Control playback from Android’s media notification and lock screen. |
+| Keep your selected files in your Tempo library. | Search Audius without signing in. | Retry a failed track or skip to the next one. |
+
+Start in **On my phone** and tap **Add audio files**, or switch to **Online** and search for an artist. Tapping a track puts the displayed tracks in your queue.
+
+## Build from source
+
+Open the project in Android Studio with JDK 17 or newer, Android SDK 35, and Android Build Tools 35.0.0.
+
+```sh
+./gradlew assembleDebug lintDebug
+```
+
+On Windows, use `gradlew.bat assembleDebug lintDebug`. Find the APK at `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Support
+
+If a track fails, include your Android version, phone model, the error message, and whether the track came from your files or Audius. [Open an issue](https://github.com/Samxxr007/Sam-Music/issues/new).
+
+Tempo uses [AndroidX Media3](https://developer.android.com/media/media3) for playback and the [Audius API](https://docs.audius.co/api/) for online search and streaming.
